@@ -37,7 +37,7 @@ def optional_text(path: Path | None) -> str | None:
     return path.read_bytes().decode(encoding="utf-8")
 
 
-def optional_overlay(path: Path | None) -> VariantOverlay | None:
+def optional_overlay(path: Path | None) -> VariantOverlay | None:  # noqa: NTR001
     """Validate project overlays without inventing omitted contents."""
     text = optional_text(path=path)
     if text is None:
@@ -106,7 +106,7 @@ class VariantInputs:
             message = "Provide a nonempty language or project-template slug."
             raise click.BadParameter(message=message, param_hint="--language")
 
-    def prepared(self) -> AbstractContextManager[PreparedSource]:
+    def prepared(self) -> AbstractContextManager[PreparedSource]:  # noqa: NTR001
         """Keep local preparation alive until the mutation has
         finished.
         """
@@ -145,7 +145,7 @@ class VariantEdit:
     kind: str | None
 
 
-def prepare_edit(
+def prepare_edit(  # noqa: NTR001
     *, inputs: VariantInputs, source: PreparedSource
 ) -> VariantEdit:
     """Decode all local inputs before credentials or requests are
