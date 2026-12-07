@@ -64,16 +64,16 @@ def _object(text: str) -> dict[str, JsonValue]:
     return json_object(data=text)
 
 
-def test_question_read(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_question_read() -> None:
     """Question GET retains text, hidden/deleted flags, and template
     summaries.
     """
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value=_INTERVIEW_KEY)
     with respx.mock() as router:
         route = router.get(url=_QUESTION_URL).respond(json=_question())
         result = CliRunner().invoke(
             cli=main,
             args=["questions", "get", "123456"],
+            env={"CODERPAD_API_KEY": _INTERVIEW_KEY},
             catch_exceptions=False,
         )
     assert result.exit_code == 0
@@ -103,9 +103,8 @@ def test_question_read(monkeypatch: pytest.MonkeyPatch) -> None:
     assert request.content == b""
 
 
-def test_user_read(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_user_read() -> None:
     """The available key-owner identity preserves a false capability."""
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value=_INTERVIEW_KEY)
     payload = {
         "name": "Ada",
         "analytics_id": "anonymous",
@@ -114,7 +113,10 @@ def test_user_read(monkeypatch: pytest.MonkeyPatch) -> None:
     with respx.mock() as router:
         route = router.get(url=_USER_URL).respond(json=payload)
         result = CliRunner().invoke(
-            cli=main, args=["user", "get"], catch_exceptions=False
+            cli=main,
+            args=["user", "get"],
+            env={"CODERPAD_API_KEY": _INTERVIEW_KEY},
+            catch_exceptions=False,
         )
     assert result.exit_code == 0
     assert _object(text=result.stdout) == payload
@@ -124,14 +126,10 @@ def test_user_read(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.parametrize(argnames="region", argvalues=["us", "eu"])
 @pytest.mark.parametrize(argnames="operation", argvalues=["list", "get"])
-def test_screen_reads(
-    region: str, operation: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_screen_reads(region: str, operation: str) -> None:
     """Both regions use Screen credentials without requiring an Interview
     key.
     """
-    monkeypatch.delenv(name="CODERPAD_API_KEY", raising=False)
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value=_SCREEN_KEY)
     url = _SCREEN_EU if region == "eu" else _SCREEN_US
     arguments = ["screen", "campaigns", operation]
     payload: JsonValue
@@ -155,6 +153,10 @@ def test_screen_reads(
         result = CliRunner().invoke(
             cli=main,
             args=[*arguments, "--region", region],
+            env={
+                "CODERPAD_API_KEY": None,
+                "CODERPAD_SCREEN_API_KEY": _SCREEN_KEY,
+            },
             catch_exceptions=False,
         )
     assert result.exit_code == 0
@@ -184,18 +186,18 @@ def test_missing_keys(
     arguments: list[str],
     environment: str,
     key: str | None,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Missing keys fail locally even when the other product has a key."""
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value=_INTERVIEW_KEY)
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value=_SCREEN_KEY)
-    if key is None:
-        monkeypatch.delenv(name=environment)
-    else:
-        monkeypatch.setenv(name=environment, value=key)
     with respx.mock() as router:
         result = CliRunner().invoke(
-            cli=main, args=arguments, catch_exceptions=False
+            cli=main,
+            args=arguments,
+            env={
+                "CODERPAD_API_KEY": _INTERVIEW_KEY,
+                "CODERPAD_SCREEN_API_KEY": _SCREEN_KEY,
+                environment: key,
+            },
+            catch_exceptions=False,
         )
         assert router.calls.call_count == 0
     assert result.exit_code != 0
@@ -248,11 +250,8 @@ def test_read_errors(
     url: str,
     malformed: JsonValue,
     response_kind: str,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Server bodies and malformed data never appear in error output."""
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value=_INTERVIEW_KEY)
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value=_SCREEN_KEY)
     with respx.mock() as router:
         route = router.get(url=url)
         if response_kind == "transport":
@@ -264,7 +263,13 @@ def test_read_errors(
         else:
             _ = route.respond(json=malformed)
         result = CliRunner().invoke(
-            cli=main, args=arguments, catch_exceptions=False
+            cli=main,
+            args=arguments,
+            env={
+                "CODERPAD_API_KEY": _INTERVIEW_KEY,
+                "CODERPAD_SCREEN_API_KEY": _SCREEN_KEY,
+            },
+            catch_exceptions=False,
         )
     assert result.exit_code != 0
     assert result.stdout == ""
