@@ -280,6 +280,7 @@ def _api_key() -> str:
 
 
 def _variant_files(
+    *,
     source: PreparedSource,
 ) -> list[QuestionVariantFileContent] | None:
     """Decode every staged variant file before making any request."""
@@ -296,6 +297,7 @@ def _variant_files(
 
 
 def _update(
+    *,
     client: CoderPad,
     question_id: str,
     variant_id: str | None,

@@ -21,7 +21,7 @@ def reject_symlinks(path: Path) -> None:
             raise ValueError(msg)
 
 
-def _rules(directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:
+def _rules(*, directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:
     """Read one directory's ignore rules without following symlinks."""
     ignore_file = directory / ".gitignore"
     if ignore_file.is_symlink():
@@ -39,6 +39,7 @@ def _rules(directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:
 
 
 def _inherited_rules(
+    *,
     directory: Path,
 ) -> tuple[tuple[Path, GitIgnoreSpec], ...] | None:
     """Inherit rules from the nearest Git root, or start at the source."""

@@ -76,7 +76,7 @@ dev = [
   "sphinx-click==6.2",
   "sphinx-lint==1.0.2",
   "sphinxcontrib-spelling==8.0.2",
-  "strict-kwargs==2026.11.14",
+  "strict-kwargs==2026.12.6",
   "towncrier==26.9",
   "twine==7.0.0",
   "ty==1.0.0",
@@ -287,3 +287,31 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.strict_kwargs]
+# Existing callable contracts retained during the KW003 rollout.
+ignore_definitions = [
+  "src.coderpad_cli._create_variant",
+  "src.coderpad_cli._read_commands._register_languages.get_language",
+  "src.coderpad_cli._read_commands.register_read_commands.get_campaign",
+  "src.coderpad_cli._read_commands.register_read_commands.get_question",
+  "src.coderpad_cli._read_commands.register_read_commands.list_campaigns",
+  "src.coderpad_cli._read_commands.required_key",
+  "src.coderpad_cli._request_errors",
+  "src.coderpad_cli._sources._is_ignored",
+  "src.coderpad_cli._sources.reject_symlinks",
+  "src.coderpad_cli._sources.require_regular_file",
+  "src.coderpad_cli._sources.selected_files",
+  "src.coderpad_cli._sources.selected_files.walk",
+  "src.coderpad_cli._upload",
+  "src.coderpad_cli._validate_id",
+  "src.coderpad_cli._validate_upload",
+  "src.coderpad_cli._variant_commands.register_variant_commands.delete_variant",
+  "src.coderpad_cli._variant_commands.register_variant_commands.get_variant",
+  "src.coderpad_cli._variant_commands.register_variant_commands.list_variants",
+  "src.coderpad_cli._variant_update.optional_overlay",
+  "src.coderpad_cli._variant_update.optional_text",
+  "src.coderpad_cli._variant_update.register_variant_update.update",
+  "src.coderpad_cli.create_cli.create",
+  "src.coderpad_cli.create_cli.upload",
+]
