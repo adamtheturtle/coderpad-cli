@@ -20,7 +20,7 @@ def register_variant_commands(
     """Register question-scoped reads and a deletion command."""
 
     @click.argument("question_id")
-    def list_variants(question_id: str) -> None:
+    def list_variants(*, question_id: str) -> None:
         """List a question's variants as JSON, including template identity."""
         validate_id("QUESTION_ID", question_id)
         with (
@@ -43,7 +43,7 @@ def register_variant_commands(
 
     @click.argument("question_id")
     @click.argument("variant_id")
-    def get_variant(question_id: str, variant_id: str) -> None:
+    def get_variant(*, question_id: str, variant_id: str) -> None:
         """Get one variant as JSON without changing it."""
         validate_id("QUESTION_ID", question_id)
         validate_id("VARIANT_ID", variant_id)
@@ -66,7 +66,7 @@ def register_variant_commands(
         help="Print a JSON plan without credentials or network access.",
     )
     def delete_variant(
-        question_id: str, variant_id: str, *, dry_run: bool
+        *, question_id: str, variant_id: str, dry_run: bool
     ) -> None:
         """Delete only this variant. Mutations are never retried."""
         validate_id("QUESTION_ID", question_id)
