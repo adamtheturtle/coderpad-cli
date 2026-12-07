@@ -21,7 +21,7 @@ def reject_symlinks(*, path: Path) -> None:
             raise ValueError(msg)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class _IgnoreRule:
     """A Git ignore specification relative to a directory."""
 
@@ -124,7 +124,7 @@ def selected_files(
     return list(walk(parent=directory, rules=inherited))
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class PreparedSource:
     """Validated contents or an isolated directory for SDK
     serialization.
