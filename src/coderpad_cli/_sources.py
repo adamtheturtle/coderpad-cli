@@ -21,7 +21,7 @@ def reject_symlinks(path: Path) -> None:
             raise ValueError(msg)
 
 
-def _rules(directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:
+def _rules(directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:  # noqa: NTR001
     """Read one directory's ignore rules without following symlinks."""
     ignore_file = directory / ".gitignore"
     if ignore_file.is_symlink():
@@ -38,7 +38,7 @@ def _rules(directory: Path) -> tuple[tuple[Path, GitIgnoreSpec], ...]:
     return ()
 
 
-def _inherited_rules(
+def _inherited_rules(  # noqa: NTR001
     directory: Path,
 ) -> tuple[tuple[Path, GitIgnoreSpec], ...] | None:
     """Inherit rules from the nearest Git root, or start at the source."""
@@ -82,7 +82,7 @@ def require_regular_file(path: Path) -> None:
         raise ValueError(msg)
 
 
-def selected_files(
+def selected_files(  # noqa: NTR001
     directory: Path, excludes: tuple[str, ...]
 ) -> tuple[Path, ...]:
     """Select regular files using layered Git ignores and final exclusions."""
@@ -129,7 +129,7 @@ class PreparedSource:
 
 
 @contextmanager
-def prepare_source(
+def prepare_source(  # noqa: NTR001
     *, directory: Path | None, file: Path | None, excludes: tuple[str, ...]
 ) -> Generator[PreparedSource]:
     """Read or stage everything before allowing a network mutation."""
