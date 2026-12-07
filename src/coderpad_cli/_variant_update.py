@@ -28,7 +28,7 @@ class VariantOverlay:
     paths: tuple[str, ...]
 
 
-def optional_text(path: Path | None) -> str | None:
+def optional_text(*, path: Path | None) -> str | None:
     """Read regular UTF-8 input without translating newlines."""
     if path is None:
         return None
@@ -37,7 +37,7 @@ def optional_text(path: Path | None) -> str | None:
     return path.read_bytes().decode(encoding="utf-8")
 
 
-def optional_overlay(path: Path | None) -> VariantOverlay | None:
+def optional_overlay(*, path: Path | None) -> VariantOverlay | None:
     """Validate project overlays without inventing omitted contents."""
     text = optional_text(path=path)
     if text is None:
@@ -247,9 +247,9 @@ def register_variant_update(
         help="Print a JSON plan without credentials or network access.",
     )
     def update(  # noqa: PLR0913 - Each argument is a distinct Click option.
+        *,
         question_id: str,
         variant_id: str,
-        *,
         language: str | None,
         solution_file: Path | None,
         source_file: Path | None,
