@@ -45,6 +45,7 @@ dev = [
   "doc8-inline-markup==2026.11.18.3",
   "doccmd==2026.9.16.1",
   "furo==2025.12.19",
+  "import-linter==2.17",
   "interrogate==1.7.0",
   "jsonschema==4.26.0",
   "mypy==2.4.1",
@@ -288,3 +289,23 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.importlinter]
+root_package = "coderpad_cli"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "source-discovery"
+name = "Source discovery stays independent of the command line and CoderPad SDK"
+type = "forbidden"
+source_modules = [
+  "coderpad_cli._sources",
+]
+forbidden_modules = [
+  "coderpad_cli._pad_commands",
+  "coderpad_cli._read_commands",
+  "coderpad_cli._variant_commands",
+  "coderpad_cli._variant_update",
+  "click",
+  "coderpad",
+]
