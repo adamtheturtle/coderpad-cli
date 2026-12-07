@@ -445,6 +445,18 @@ hooks = [
 
   },
   {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv tool run --python 3.14 --from git+https://github.com/adamtheturtle/format-dedent.git@3795e83ca2d89f0a317fbe1d7947b21d25e4cc05 format-dedent --add-dedent --write",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+    stages = ["pre-commit"],
+    groups = ["fast", "lint-pre-commit"],
+    priority = 159,
+  },
+  {
     id = "ruff-check-fix",
     name = "Ruff check fix",
     entry = "uv run --locked --group=dev -m ruff check --fix",
