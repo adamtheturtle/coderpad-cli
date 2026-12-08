@@ -312,16 +312,19 @@ include_external_packages = true
 id = "source-discovery"
 name = "Source discovery stays independent of the command line and CoderPad SDK"
 type = "forbidden"
+as_packages = false
 source_modules = [
   "coderpad_cli._sources",
 ]
 forbidden_modules = [
+  "coderpad_cli",
   "coderpad_cli._pad_commands",
   "coderpad_cli._read_commands",
   "coderpad_cli._variant_commands",
   "coderpad_cli._variant_update",
   "click",
   "coderpad",
+  "httpx",
 ]
 
 [tool.strict_kwargs]
