@@ -46,7 +46,7 @@ def _pad_payload() -> dict[str, JsonValue]:
 
 
 @pytest.mark.parametrize(argnames="command", argvalues=["list", "get"])
-def test_languages(command: str) -> None:
+def test_languages(*, command: str) -> None:
     """Return complete catalog JSON using authenticated GET requests."""
     path = "/api/languages" + ("/multifile_python" if command == "get" else "")
     payload = {"future_metadata": ["starter", None]}
@@ -73,7 +73,7 @@ def test_languages(command: str) -> None:
     argnames="source", argvalues=["template", "directory", "file", "question"]
 )
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[False, True])
-def test_create_pad(source: str, *, dry_run: bool, tmp_path: Path) -> None:
+def test_create_pad(*, source: str, dry_run: bool, tmp_path: Path) -> None:
     """Creation stages files and dry runs require neither a key nor a
     request.
     """
@@ -132,7 +132,7 @@ def test_create_pad(source: str, *, dry_run: bool, tmp_path: Path) -> None:
         ["--language", " python3 "],
     ],
 )
-def test_invalid_creation(options: list[str]) -> None:
+def test_invalid_creation(*, options: list[str]) -> None:
     """Conflicting sources and malformed options fail before network
     access.
     """
