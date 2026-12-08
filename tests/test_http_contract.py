@@ -40,13 +40,13 @@ def _contract_section(*keys: str) -> dict[str, JsonValue]:
     return value
 
 
-def _validator(schema: dict[str, JsonValue]) -> Validator:
+def _validator(*, schema: dict[str, JsonValue]) -> Validator:
     """Build a checked validator through jsonschema's typed protocol."""
     Draft4Validator.check_schema(schema=schema)
     return Draft4Validator(schema=schema)
 
 
-def _fields(request: httpx.Request) -> dict[str, str | bytes]:
+def _fields(*, request: httpx.Request) -> dict[str, str | bytes]:
     """Decode the wire request after SDK and HTTPX serialization."""
     content_type = request.headers["content-type"]
     if content_type == "application/x-www-form-urlencoded":
@@ -81,7 +81,7 @@ def _fields(request: httpx.Request) -> dict[str, str | bytes]:
 
 
 def _validate_contract(
-    request: httpx.Request, fields: dict[str, str | bytes]
+    *, request: httpx.Request, fields: dict[str, str | bytes]
 ) -> None:
     """Validate fields and media type against the shared request
     schema.
@@ -115,7 +115,7 @@ def _validate_contract(
     argnames="contents",
     argvalues=["", "\ufeff# documentation-marker\r\nπ = 3  \r\n\r\n", "pass"],
 )
-def test_file_over_default_httpx(contents: str, tmp_path: Path) -> None:
+def test_file_over_default_httpx(*, contents: str, tmp_path: Path) -> None:
     """Exact text survives URL encoding; metadata is absent from the
     wire.
     """
@@ -128,7 +128,7 @@ def test_file_over_default_httpx(contents: str, tmp_path: Path) -> None:
     }
     state = {**metadata, "contents": "old code"}
 
-    def update(request: httpx.Request) -> httpx.Response:
+    def update(request: httpx.Request, /) -> httpx.Response:
         """Validate and apply only the supplied starter-code attribute."""
         fields = _fields(request=request)
         _validate_contract(request=request, fields=fields)
@@ -155,7 +155,7 @@ def test_file_over_default_httpx(contents: str, tmp_path: Path) -> None:
     assert state == {**metadata, "contents": contents}
 
 
-def test_directory_over_default_httpx(tmp_path: Path) -> None:
+def test_directory_over_default_httpx(*, tmp_path: Path) -> None:
     """The default transport emits the SDK ZIP as a multipart file
     field.
     """
@@ -177,7 +177,7 @@ def test_directory_over_default_httpx(tmp_path: Path) -> None:
     state = {**metadata, "files": {"old.py": b"old"}}
     uploaded = {"main.py": b"pass\r\n", "sub/data.bin": b"\x00\xff"}
 
-    def update(request: httpx.Request) -> httpx.Response:
+    def update(request: httpx.Request, /) -> httpx.Response:
         """Apply the SDK-generated archive after checking its wire
         contract.
         """
@@ -225,7 +225,7 @@ def test_directory_over_default_httpx(tmp_path: Path) -> None:
 )
 @pytest.mark.parametrize(argnames="variant", argvalues=[False, True])
 def test_api_failure_over_default_httpx(
-    status: HTTPStatus, tmp_path: Path, *, variant: bool
+    *, status: HTTPStatus, tmp_path: Path, variant: bool
 ) -> None:
     """HTTP errors retain SDK semantics and never disclose response
     secrets.
@@ -258,7 +258,7 @@ def test_api_failure_over_default_httpx(
 
 
 @pytest.mark.parametrize(argnames="variant", argvalues=[False, True])
-def test_timeout_over_default_httpx(tmp_path: Path, *, variant: bool) -> None:
+def test_timeout_over_default_httpx(*, tmp_path: Path, variant: bool) -> None:
     """The default SDK transport's network failures are handled safely."""
     source = tmp_path / "starter.py"
     _ = source.write_text(data="pass")
@@ -288,7 +288,7 @@ def test_timeout_over_default_httpx(tmp_path: Path, *, variant: bool) -> None:
 @pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
 @pytest.mark.parametrize(argnames="variant", argvalues=[False, True])
 def test_offline_dry_run_at_http_boundary(
-    mode: str, tmp_path: Path, *, variant: bool
+    *, mode: str, tmp_path: Path, variant: bool
 ) -> None:
     """With no mock routes or key, dry runs still make zero requests."""
     source = tmp_path / "starter.py"
@@ -336,7 +336,7 @@ def _variant_response() -> dict[str, JsonValue]:
 
 
 def _validate_variant_request(
-    request: httpx.Request, expected: dict[str, JsonValue]
+    *, request: httpx.Request, expected: dict[str, JsonValue]
 ) -> None:
     """Check the JSON contract and the exact starter-only update."""
     schema = _contract_section(
@@ -364,12 +364,12 @@ def _validate_variant_request(
     argnames="contents",
     argvalues=["", "\ufeff# input-begin\r\nπ = 3  \r\n\r\n", "pass"],
 )
-def test_variant_file(contents: str, tmp_path: Path) -> None:
+def test_variant_file(*, contents: str, tmp_path: Path) -> None:
     """Preserve exact file text without touching variant metadata."""
     source = tmp_path / "starter.py"
     _ = source.write_bytes(data=contents.encode(encoding="utf-8"))
 
-    def update(request: httpx.Request) -> httpx.Response:
+    def update(request: httpx.Request, /) -> httpx.Response:
         """Accept only a contents update for the selected variant."""
         _validate_variant_request(
             request=request, expected={"contents": contents}
@@ -403,7 +403,7 @@ def test_variant_file(contents: str, tmp_path: Path) -> None:
     )
 
 
-def test_variant_directory(tmp_path: Path) -> None:
+def test_variant_directory(*, tmp_path: Path) -> None:
     """Send selected UTF-8 project files as JSON rather than a ZIP."""
     write_files(
         root=tmp_path,
@@ -426,7 +426,7 @@ def test_variant_directory(tmp_path: Path) -> None:
         ],
     }
 
-    def update(request: httpx.Request) -> httpx.Response:
+    def update(request: httpx.Request, /) -> httpx.Response:
         """Accept only project files, leaving environment and code omitted."""
         _validate_variant_request(request=request, expected=expected)
         return httpx.Response(
@@ -461,7 +461,7 @@ def test_variant_directory(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[False, True])
 def test_variant_directory_rejects_binary(
-    tmp_path: Path, *, dry_run: bool
+    *, tmp_path: Path, dry_run: bool
 ) -> None:
     """Reject non-UTF-8 variant files even in credential-free dry runs."""
     write_files(
@@ -504,7 +504,7 @@ def test_contract_rejects_unknown_field() -> None:
     schema.
     """
 
-    def update(request: httpx.Request) -> httpx.Response:
+    def update(request: httpx.Request, /) -> httpx.Response:
         """Reject the misspelled form field at the HTTP boundary."""
         _validate_contract(request=request, fields=_fields(request=request))
         return httpx.Response(status_code=HTTPStatus.OK, json={"status": "OK"})
@@ -533,11 +533,11 @@ def test_contract_rejects_unknown_field() -> None:
 )
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[False, True])
 def test_create_variant(
+    *,
     language: str,
     mode: str,
     contents: str | None,
     tmp_path: Path,
-    *,
     dry_run: bool,
 ) -> None:
     """Create through the shared POST contract or plan entirely
@@ -587,7 +587,7 @@ def test_create_variant(
     if dry_run:
         arguments.append("--dry-run")
 
-    def create(request: httpx.Request) -> httpx.Response:
+    def create(request: httpx.Request, /) -> httpx.Response:
         """Validate an isolated creation, with no parent or sibling writes."""
         schema = _contract_section(
             "paths",
@@ -665,7 +665,7 @@ def test_create_variant(
         ["123456", "--language=python3", "--file=a", "--exclude=*.zip"],
     ],
 )
-def test_create_invalid_arguments(arguments: list[str]) -> None:
+def test_create_invalid_arguments(*, arguments: list[str]) -> None:
     """Reject invalid creation options before any authentication or
     I/O.
     """
@@ -681,7 +681,7 @@ def test_create_invalid_arguments(arguments: list[str]) -> None:
 
 
 @pytest.mark.parametrize(argnames="key", argvalues=[None, "", "   "])
-def test_create_missing_key(key: str | None) -> None:
+def test_create_missing_key(*, key: str | None) -> None:
     """Creation needs a nonempty credential only when actually
     requested.
     """
@@ -710,7 +710,7 @@ def test_create_missing_key(key: str | None) -> None:
     argnames="failure",
     argvalues=["api", "timeout", "invalid-response", "invalid-json"],
 )
-def test_create_failures_without_retry(failure: str) -> None:
+def test_create_failures_without_retry(*, failure: str) -> None:
     """Never retry creation or expose response bodies in errors."""
     with respx.mock(assert_all_mocked=True) as router:
         route = router.post(url=f"{_URL}/variants")
@@ -753,9 +753,9 @@ def test_create_failures_without_retry(failure: str) -> None:
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[False, True])
 @pytest.mark.parametrize(argnames="mode", argvalues=["file", "directory"])
 def test_create_invalid_utf8(
+    *,
     tmp_path: Path,
     mode: str,
-    *,
     dry_run: bool,
 ) -> None:
     """Reject binary creation sources before any network mutation."""
@@ -786,7 +786,7 @@ def test_create_invalid_utf8(
 
 
 @pytest.mark.parametrize(argnames="command", argvalues=["list", "get"])
-def test_variant_discovery(command: str) -> None:
+def test_variant_discovery(*, command: str) -> None:
     """Reads emit full JSON with parent and project-template identity."""
     response = _variant_response()
     with respx.mock() as router:
@@ -869,7 +869,9 @@ def test_delete_variant(*, dry_run: bool) -> None:
         ["delete", "123456", "0"],
     ],
 )
-def test_variant_discovery_rejects_invalid_ids(arguments: list[str]) -> None:
+def test_variant_discovery_rejects_invalid_ids(
+    *, arguments: list[str]
+) -> None:
     """Invalid parent and child IDs fail before authentication or
     network.
     """
@@ -904,7 +906,7 @@ def test_variant_delete_error_is_safe_and_not_retried() -> None:
 
 
 @pytest.mark.parametrize(argnames="command", argvalues=["list", "get"])
-def test_variant_discovery_malformed_response_is_safe(command: str) -> None:
+def test_variant_discovery_malformed_response_is_safe(*, command: str) -> None:
     """Malformed server data does not appear in error output."""
     with respx.mock() as router:
         payload = {"id": "synthetic-secret"}
@@ -1020,7 +1022,7 @@ def _variant_edit_case(
 )
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[False, True])
 def test_explicit_variant_update(
-    mode: str, tmp_path: Path, *, dry_run: bool
+    *, mode: str, tmp_path: Path, dry_run: bool
 ) -> None:
     """Edits distinguish omission, blank replacements, and explicit resets."""
     arguments, expected, paths, action, kind = _variant_edit_case(
@@ -1069,7 +1071,7 @@ def test_explicit_variant_update(
 
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[False, True])
 def test_variant_creation_with_solution_and_overlay(
-    tmp_path: Path, *, dry_run: bool
+    *, tmp_path: Path, dry_run: bool
 ) -> None:
     """Creation retains solution bytes and supplied overlay flags."""
     solution = tmp_path / "solution.py"
@@ -1136,7 +1138,7 @@ def test_variant_creation_with_solution_and_overlay(
         ["--language", "python3", "--exclude", "*.tmp"],
     ],
 )
-def test_invalid_variant_edit_options(options: list[str]) -> None:
+def test_invalid_variant_edit_options(*, options: list[str]) -> None:
     """Conflicting options fail before file reads, credentials, or
     requests.
     """
@@ -1161,7 +1163,7 @@ def test_invalid_variant_edit_options(options: list[str]) -> None:
     ],
 )
 def test_bad_variant_overlay_is_safe(
-    command: str, text: str, tmp_path: Path
+    *, command: str, text: str, tmp_path: Path
 ) -> None:
     """Malformed local JSON is rejected without quoting its contents."""
     path = tmp_path / "files.json"
@@ -1188,7 +1190,7 @@ def test_bad_variant_overlay_is_safe(
 @pytest.mark.parametrize(
     argnames="status", argvalues=[HTTPStatus.OK, HTTPStatus.FORBIDDEN]
 )
-def test_variant_update_errors_are_safe(status: HTTPStatus) -> None:
+def test_variant_update_errors_are_safe(*, status: HTTPStatus) -> None:
     """Malformed responses and rejected writes never retry or expose
     data.
     """

@@ -45,7 +45,7 @@ def _argument_id(arguments: Sequence[str], /) -> str:
     ids=_argument_id,
 )
 def test_help(
-    arguments: list[str], file_regression: FileRegressionFixture
+    *, arguments: list[str], file_regression: FileRegressionFixture
 ) -> None:
     """Compare all command help text with reviewed snapshots."""
     result = CliRunner().invoke(
