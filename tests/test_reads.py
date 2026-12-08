@@ -59,12 +59,12 @@ def _question() -> dict[str, JsonValue]:
     }
 
 
-def _object(text: str) -> dict[str, JsonValue]:
+def _object(*, text: str) -> dict[str, JsonValue]:
     """Parse command JSON into a typed object."""
     return json_object(data=text)
 
 
-def test_question_read(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_question_read(*, monkeypatch: pytest.MonkeyPatch) -> None:
     """Question GET retains text, hidden/deleted flags, and template
     summaries.
     """
@@ -103,7 +103,7 @@ def test_question_read(monkeypatch: pytest.MonkeyPatch) -> None:
     assert request.content == b""
 
 
-def test_user_read(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_user_read(*, monkeypatch: pytest.MonkeyPatch) -> None:
     """The available key-owner identity preserves a false capability."""
     monkeypatch.setenv(name="CODERPAD_API_KEY", value=_INTERVIEW_KEY)
     payload = {
@@ -125,7 +125,7 @@ def test_user_read(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.parametrize(argnames="region", argvalues=["us", "eu"])
 @pytest.mark.parametrize(argnames="operation", argvalues=["list", "get"])
 def test_screen_reads(
-    region: str, operation: str, monkeypatch: pytest.MonkeyPatch
+    *, region: str, operation: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Both regions use Screen credentials without requiring an Interview
     key.
@@ -181,6 +181,7 @@ def test_screen_reads(
     ],
 )
 def test_missing_keys(
+    *,
     arguments: list[str],
     environment: str,
     key: str | None,
@@ -213,7 +214,7 @@ def test_missing_keys(
         ["screen", "campaigns", "list", "--region", "invalid"],
     ],
 )
-def test_invalid_read_arguments(arguments: list[str]) -> None:
+def test_invalid_read_arguments(*, arguments: list[str]) -> None:
     """Invalid identities and regions fail before any request."""
     with respx.mock() as router:
         result = CliRunner().invoke(
@@ -244,6 +245,7 @@ def test_invalid_read_arguments(arguments: list[str]) -> None:
     argnames="response_kind", argvalues=["malformed", "http", "transport"]
 )
 def test_read_errors(
+    *,
     arguments: Sequence[str],
     url: str,
     malformed: JsonValue,
