@@ -73,11 +73,11 @@ def create_cli(
         help="Validate and list files without credentials or network access.",
     )
     def upload(  # noqa: PLR0913 - Click options plus the SDK transport boundary.
+        *,
         question_id: str,
         directory: Path | None,
         source_file: Path | None,
         exclude: tuple[str, ...],
-        *,
         dry_run: bool,
         variant_id: str | None,
     ) -> None:
@@ -141,8 +141,8 @@ def create_cli(
         help="Print a JSON plan without credentials or network access.",
     )
     def create(  # noqa: PLR0913
-        question_id: str,
         *,
+        question_id: str,
         solution_file: Path | None,
         file_contents_json: Path | None,
         language: str,
@@ -157,7 +157,7 @@ def create_cli(
         Save the returned variant ID for subsequent uploads.
         Each invocation creates a new variant; creation is never retried.
         """
-        _validate_id(name="QUESTION_ID", identifier=question_id)
+        _validate_id("QUESTION_ID", question_id)
         if language == "" or language.strip() != language:
             msg = "Provide a nonempty language or project-template slug."
             raise click.BadParameter(message=msg, param_hint="--language")
@@ -234,7 +234,7 @@ def create_cli(
     return cli
 
 
-def _validate_id(name: str, identifier: str) -> None:
+def _validate_id(name: str, identifier: str, /) -> None:
     """Reject identifiers that cannot address a question or variant."""
     if (
         not identifier.isascii()
@@ -246,11 +246,11 @@ def _validate_id(name: str, identifier: str) -> None:
 
 
 def _validate_upload(
+    *,
     question_id: str,
     directory: Path | None,
     source_file: Path | None,
     exclude: tuple[str, ...],
-    *,
     variant_id: str | None,
 ) -> None:
     """Validate command combinations and target identifiers."""
@@ -262,7 +262,7 @@ def _validate_upload(
         ("--variant-id", variant_id),
     ):
         if identifier is not None:
-            _validate_id(name=name, identifier=identifier)
+            _validate_id(name, identifier)
     if len(exclude) > 0 and directory is None:
         msg = "--exclude requires --directory."
         raise click.UsageError(message=msg)
@@ -280,6 +280,7 @@ def _api_key() -> str:
 
 
 def _variant_files(
+    *,
     source: PreparedSource,
 ) -> list[QuestionVariantFileContent] | None:
     """Decode every staged variant file before making any request."""
@@ -296,6 +297,7 @@ def _variant_files(
 
 
 def _update(
+    *,
     client: CoderPad,
     question_id: str,
     variant_id: str | None,
@@ -324,9 +326,9 @@ def _update(
 
 
 def _upload(
+    *,
     question_id: str,
     prepared: AbstractContextManager[PreparedSource],
-    *,
     dry_run: bool,
     variant_id: str | None,
     transport: Transport | None,
@@ -334,7 +336,7 @@ def _upload(
     """Prepare input, call the SDK if requested, and report safe
     errors.
     """
-    with _request_errors(operation="upload"), prepared as source:
+    with _request_errors("upload"), prepared as source:
         target = (
             f"https://app.coderpad.io/dashboard/questions/all/{question_id}"
         )
@@ -360,14 +362,14 @@ def _upload(
 
 
 def _create_variant(
+    *,
     creation: VariantCreation,
     prepared: AbstractContextManager[PreparedSource],
-    *,
     dry_run: bool,
     transport: Transport | None,
 ) -> None:
     """Prepare an optional source and create exactly one variant."""
-    with _request_errors(operation="variant creation"), prepared as source:
+    with _request_errors("variant creation"), prepared as source:
         file_contents: list[QuestionVariantFileContent] | str | None = (
             _variant_files(source=source)
         )
@@ -415,7 +417,7 @@ def _create_variant(
 
 
 @contextmanager
-def _request_errors(operation: str) -> Generator[None]:
+def _request_errors(operation: str, /) -> Generator[None]:
     """Translate preparation and SDK failures without exposing secrets."""
     try:
         yield

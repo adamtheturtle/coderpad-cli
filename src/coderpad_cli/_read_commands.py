@@ -21,7 +21,7 @@ def register_read_commands(
     """Register JSON reads without changing any remote resource."""
 
     @click.argument("question_id", type=click.IntRange(min=1))
-    def get_question(question_id: int) -> None:
+    def get_question(*, question_id: int) -> None:
         """Get a question, including starter files and template
         metadata.
         """
@@ -70,7 +70,7 @@ def register_read_commands(
         show_default=True,
         help="Screen server region.",
     )
-    def list_campaigns(region: str) -> None:
+    def list_campaigns(*, region: str) -> None:
         """List campaigns as JSON to discover their IDs."""
         with (
             response_errors(
@@ -95,7 +95,7 @@ def register_read_commands(
         show_default=True,
         help="Screen server region.",
     )
-    def get_campaign(campaign_id: int, region: str) -> None:
+    def get_campaign(*, campaign_id: int, region: str) -> None:
         """Get ordered questions, settings, and team identity as JSON."""
         with (
             response_errors(
@@ -144,7 +144,7 @@ def _register_languages(
         click.echo(message=json.dumps(obj=result))
 
     @click.argument("language")
-    def get_language(language: str) -> None:
+    def get_language(*, language: str) -> None:
         """Get starter code and context for an environment."""
         with (
             response_errors(
@@ -162,7 +162,7 @@ def _register_languages(
     _ = languages.command(name="get")(get_language)
 
 
-def required_key(name: str) -> str:
+def required_key(*, name: str) -> str:
     """Require the correct product's key without exposing its value."""
     key = os.environ.get(key=name)
     if key is None or key.strip() == "":

@@ -59,7 +59,7 @@ def _question() -> dict[str, JsonValue]:
     }
 
 
-def _object(text: str) -> dict[str, JsonValue]:
+def _object(*, text: str) -> dict[str, JsonValue]:
     """Parse command JSON into a typed object."""
     return json_object(data=text)
 
@@ -126,7 +126,7 @@ def test_user_read() -> None:
 
 @pytest.mark.parametrize(argnames="region", argvalues=["us", "eu"])
 @pytest.mark.parametrize(argnames="operation", argvalues=["list", "get"])
-def test_screen_reads(region: str, operation: str) -> None:
+def test_screen_reads(*, region: str, operation: str) -> None:
     """Both regions use Screen credentials without requiring an Interview
     key.
     """
@@ -183,6 +183,7 @@ def test_screen_reads(region: str, operation: str) -> None:
     ],
 )
 def test_missing_keys(
+    *,
     arguments: list[str],
     environment: str,
     key: str | None,
@@ -215,7 +216,7 @@ def test_missing_keys(
         ["screen", "campaigns", "list", "--region", "invalid"],
     ],
 )
-def test_invalid_read_arguments(arguments: list[str]) -> None:
+def test_invalid_read_arguments(*, arguments: list[str]) -> None:
     """Invalid identities and regions fail before any request."""
     with respx.mock() as router:
         result = CliRunner().invoke(
@@ -246,6 +247,7 @@ def test_invalid_read_arguments(arguments: list[str]) -> None:
     argnames="response_kind", argvalues=["malformed", "http", "transport"]
 )
 def test_read_errors(
+    *,
     arguments: Sequence[str],
     url: str,
     malformed: JsonValue,

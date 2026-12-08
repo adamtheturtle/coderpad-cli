@@ -18,7 +18,7 @@ from tests.test_cli import recording_transport, write_files
 )
 @pytest.mark.parametrize(argnames="dry_run", argvalues=[True, False])
 def test_selected_links_rejected(
-    kind: str, tmp_path: Path, *, dry_run: bool
+    *, kind: str, tmp_path: Path, dry_run: bool
 ) -> None:
     """Selection never dereferences links, even during a dry run."""
     source = tmp_path / "source"
@@ -51,7 +51,7 @@ def test_selected_links_rejected(
     assert transport.requests == []
 
 
-def test_ignored_links_and_git_metadata(tmp_path: Path) -> None:
+def test_ignored_links_and_git_metadata(*, tmp_path: Path) -> None:
     """Pruned symlinks and Git metadata never reach the staged
     directory.
     """
@@ -75,7 +75,7 @@ def test_ignored_links_and_git_metadata(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
-def test_symlink_ancestor_rejected(mode: str, tmp_path: Path) -> None:
+def test_symlink_ancestor_rejected(*, mode: str, tmp_path: Path) -> None:
     """An ancestor symlink cannot bypass the source boundary."""
     actual = tmp_path / "actual"
     actual.mkdir()
@@ -100,7 +100,7 @@ def test_no_source() -> None:
         pytest.fail(reason="Preparation must reject absent sources.")
 
 
-def test_special_file_rejected(tmp_path: Path) -> None:
+def test_special_file_rejected(*, tmp_path: Path) -> None:
     """Reject pipes before copying, avoiding a blocking read."""
     if sys.platform != "win32":
         os.mkfifo(path=tmp_path / "pipe")
@@ -125,7 +125,7 @@ def test_special_file_rejected(tmp_path: Path) -> None:
 
 @pytest.mark.skipif(sys.platform == "win32", reason="POSIX file permissions")
 @pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
-def test_unreadable_file(mode: str, tmp_path: Path) -> None:
+def test_unreadable_file(*, mode: str, tmp_path: Path) -> None:
     """A real permissions failure prevents credentials and mutation."""
     source = tmp_path / "main.py"
     _ = source.write_text(data="pass")
@@ -155,7 +155,7 @@ def test_unreadable_file(mode: str, tmp_path: Path) -> None:
         source.chmod(mode=original)
 
 
-def test_ancestor_and_deeper_negations(tmp_path: Path) -> None:
+def test_ancestor_and_deeper_negations(*, tmp_path: Path) -> None:
     """Deeper negations override root matches for nested uploads."""
     root = tmp_path / "repo"
     write_files(
@@ -186,7 +186,7 @@ def test_device_rejected() -> None:
 @pytest.mark.parametrize(
     argnames="upload_path", argvalues=["project", "project/nested"]
 )
-def test_ignored_upload_ancestor(upload_path: str, tmp_path: Path) -> None:
+def test_ignored_upload_ancestor(*, upload_path: str, tmp_path: Path) -> None:
     """Nested upload roots cannot revive files below an ignored
     ancestor.
     """

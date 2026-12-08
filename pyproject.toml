@@ -45,6 +45,7 @@ dev = [
   "doc8-inline-markup==2026.11.18.3",
   "doccmd==2026.9.16.1",
   "furo==2025.12.19",
+  "import-linter==2.17",
   "interrogate==1.7.0",
   "jsonschema==4.26.0",
   "mypy==2.4.1",
@@ -52,14 +53,15 @@ dev = [
   "mypy-strict-kwargs==2026.10.19",
   "myst-parser==5.2.0",
   "no-defaults==2026.9.1",
-  "no-tuple-returns==2026.12.6",
+  "no-tuple-returns==2026.12.7",
   "patch-linter==1.0.0",
   "prek==0.6.0",
+  "pydoclint==0.12.0",
   "pydocstringformatter==1.0.0",
   "pylint[spelling]==4.1.5",
   "pylint-per-file-ignores==4.0.0",
   "pyproject-fmt==2.31.4",
-  "pyrefly==1.5.1",
+  "pyrefly==1.5.2",
   "pyright==1.1.414",
   "pyroma==5.0.1",
   "pytest==9.2.0",
@@ -78,10 +80,10 @@ dev = [
   "sphinx-click==6.2",
   "sphinx-lint==1.0.2",
   "sphinxcontrib-spelling==8.0.2",
-  "strict-kwargs==2026.11.14",
+  "strict-kwargs==2026.12.7.post4",
   "towncrier==26.9",
   "twine==7.0.0",
-  "ty==1.0.0",
+  "ty==1.2.0",
   "types-jsonschema==4.26.0.20261006",
   "vale==3.29.0.0",
   "vulture==2.16",
@@ -89,6 +91,7 @@ dev = [
   "zizmor==1.33.1",
 ]
 binary = [ "pyinstaller>=6.12" ]
+format-dedent = [ "format-dedent==0.2.0" ]
 
 [tool.setuptools]
 packages.find.where = [ "src" ]
@@ -102,6 +105,9 @@ version_scheme = "post-release"
 [tool.uv]
 # Dependabot currently ships uv 0.12.18; CI pins uv separately.
 required-version = ">=0.12.18"
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 
 [tool.ruff]
 line-length = 79
@@ -113,7 +119,7 @@ lint.ignore = [ "COM812", "CPY001", "D203", "D205", "D213" ]
 lint.explicit-preview-rules = true
 lint.per-file-ignores."tests/*.py" = [ "S101" ]
 lint.unfixable = [ "ERA001" ]
-lint.external = [ "NOD", "NTR" ]
+lint.external = [ "NOD" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "Use an explicitly typed callable."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = "Use explicit narrowing or a typed variable."
 lint.pydocstyle.convention = "google"
@@ -179,6 +185,15 @@ MESSAGES-CONTROL.per-file-ignores = [
 SPELLING.spelling-dict = "en_US"
 SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 SPELLING.spelling-store-unknown-words = "no"
+
+[tool.pydoclint]
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
 
 [tool.interrogate]
 fail-under = 100
@@ -289,3 +304,36 @@ whitelines = 1
 private_only = true
 per_file_enforcement."tests/**" = "all"
 per_file_enforcement."bin/**" = "all"
+
+[tool.importlinter]
+root_package = "coderpad_cli"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "source-discovery"
+name = "Source discovery stays independent of the command line and CoderPad SDK"
+type = "forbidden"
+as_packages = false
+source_modules = [
+  "coderpad_cli._sources",
+]
+forbidden_modules = [
+  "coderpad_cli",
+  "coderpad_cli._pad_commands",
+  "coderpad_cli._read_commands",
+  "coderpad_cli._variant_commands",
+  "coderpad_cli._variant_update",
+  "click",
+  "coderpad",
+  "httpx",
+]
+
+[tool.strict_kwargs]
+select = [ "ALL" ]
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+  "fixit.rules:NoNamedTuple",
+  "fixit.rules.extra:ExplicitFrozenDataclass",
+]
