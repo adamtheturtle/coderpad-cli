@@ -1,35 +1,33 @@
-coderpad-cli
-============
+# coderpad-cli
 
 Manage starter code, create Interview pads, and inspect available environments
-using ``coderpad-py``.
+using `coderpad-py`.
 This independent CLI preserves titles, descriptions, and other metadata by
 updating only the supplied starter-code field.
 
 Requires Python 3.12 or later.
-Install with ``uv tool install coderpad-cli`` or ``pip install coderpad-cli``.
+Install with `uv tool install coderpad-cli` or `pip install coderpad-cli`.
 
 To run a checkout:
 
-.. code-block:: console
+```console
+uv sync --locked
+uv run coderpad --help
+uv run python -m coderpad_cli --version
+```
 
-   uv sync --locked
-   uv run coderpad --help
-   uv run python -m coderpad_cli --version
+## Usage
 
-Usage
------
-
-Use synthetic question ID ``123456`` below in place of your own question ID.
+Use synthetic question ID `123456` below in place of your own question ID.
 Exactly one content source is required:
 
-.. code-block:: console
+```console
+coderpad questions upload 123456 --directory ./starter --dry-run
+coderpad questions upload 123456 --directory ./starter --exclude '*.zip'
+coderpad questions upload 123456 --file ./starter.py
+```
 
-   coderpad questions upload 123456 --directory ./starter --dry-run
-   coderpad questions upload 123456 --directory ./starter --exclude '*.zip'
-   coderpad questions upload 123456 --file ./starter.py
-
-Real uploads read ``CODERPAD_API_KEY`` from the environment.
+Real uploads read `CODERPAD_API_KEY` from the environment.
 Get a key from your CoderPad dashboard settings.
 Missing, empty, and whitespace-only keys fail clearly.
 Dry runs run offline without credentials.
@@ -44,56 +42,54 @@ Errors exit nonzero.
 API error response bodies and credentials are never printed.
 Uploads retain the SDK's retry behavior.
 
-Inspecting resources
---------------------
+## Inspecting resources
 
 Read a complete question as JSON, including multi-file starter overlays,
 hidden/deleted flags, and project-template metadata:
 
-.. code-block:: console
+```console
+coderpad questions get 123456
+coderpad user get
+coderpad languages list
+coderpad languages get multifile_python
+```
 
-   coderpad questions get 123456
-   coderpad user get
-   coderpad languages list
-   coderpad languages get multifile_python
-
-These commands use ``CODERPAD_API_KEY``.
+These commands use `CODERPAD_API_KEY`.
 The user response contains the key owner's name, anonymous identifier, and
 pad-creation capability.
 CoderPad does not return the owner's email or organization role.
 Question files describe changes to a project template, so unchanged template
 files may be omitted.
 The question's variant summaries identify templates, while
-``questions variants get`` retrieves a variant's code.
+`questions variants get` retrieves a variant's code.
 
-Inspect Screen campaigns with the separate ``CODERPAD_SCREEN_API_KEY``:
+Inspect Screen campaigns with the separate `CODERPAD_SCREEN_API_KEY`:
 
-.. code-block:: console
+```console
+coderpad screen campaigns list
+coderpad screen campaigns get 121 --region eu
+```
 
-   coderpad screen campaigns list
-   coderpad screen campaigns get 121 --region eu
-
-For EU accounts, use ``--region eu`` instead of the default ``us`` region.
+For EU accounts, use `--region eu` instead of the default `us` region.
 Only the Screen key is required for these commands.
 A campaign definition contains its ordered question selections, settings, and
 team identity.
 These read commands print only the requested JSON resource to standard output
 and do not change remote resources.
 
-Question variants
------------------
+## Question variants
 
 Create a variant once, using a language or project-template slug:
 
-.. code-block:: console
-
-   coderpad questions variants create 123456 --language python3 --dry-run
-   coderpad questions variants create 123456 --language python3 > variant.json
-   coderpad questions variants create 123456 --language javascript --file ./starter.js
-   coderpad questions variants create 123456 --language multifile_python --directory ./starter --exclude '*.zip'
+```console
+coderpad questions variants create 123456 --language python3 --dry-run
+coderpad questions variants create 123456 --language python3 > variant.json
+coderpad questions variants create 123456 --language javascript --file ./starter.js
+coderpad questions variants create 123456 --language multifile_python --directory ./starter --exclude '*.zip'
+```
 
 Successful creation writes only JSON to standard output, such as
-``{"question_id": 123456, "variant_id": 7}``.
+`{"question_id": 123456, "variant_id": 7}`.
 Save the returned ID in your upload configuration for later updates, because
 the CLI does not save IDs or match existing variants by language or title.
 An invocation in write mode creates a new variant.
@@ -102,14 +98,14 @@ Existing question metadata and other variants are not changed.
 
 If you omit both sources, CoderPad uses the default content for the selected
 language or project template.
-Use ``--file`` for single-file starter code; an empty file explicitly creates
+Use `--file` for single-file starter code; an empty file explicitly creates
 blank code instead of using the default.
-Use ``--directory`` for project files, which are layered over the template at
+Use `--directory` for project files, which are layered over the template at
 creation rather than replacing all template files.
 The CLI applies the same rules for source selection and UTF-8 validation as it
 does for uploads of variants.
-``--file`` and ``--directory`` are mutually exclusive.
-``--exclude`` requires a directory.
+`--file` and `--directory` are mutually exclusive.
+`--exclude` requires a directory.
 CoderPad validates whether the supplied language or template is available.
 Dry runs validate local inputs and print a JSON plan with the operation,
 question ID, language, and selected files, but no invented variant ID.
@@ -119,13 +115,13 @@ If a creation response is lost or invalid, check the question before retrying
 to avoid creating a duplicate.
 
 To update an existing variant rather than the question's starter code, add
-``--variant-id``:
+`--variant-id`:
 
-.. code-block:: console
-
-   coderpad questions upload 123456 --variant-id 7 --directory ./starter --exclude '*.zip' --dry-run
-   coderpad questions upload 123456 --variant-id 7 --directory ./starter --exclude '*.zip'
-   coderpad questions upload 123456 --variant-id 8 --file ./starter.py
+```console
+coderpad questions upload 123456 --variant-id 7 --directory ./starter --exclude '*.zip' --dry-run
+coderpad questions upload 123456 --variant-id 7 --directory ./starter --exclude '*.zip'
+coderpad questions upload 123456 --variant-id 8 --file ./starter.py
+```
 
 Question and variant IDs must be positive decimal integers.
 The variant must already exist.
@@ -139,16 +135,15 @@ File text is preserved exactly for both variant upload modes.
 Dry runs identify the variant and selected files without requiring a key or
 making a request.
 
-Directory selection
--------------------
+## Directory selection
 
-* Both Git and non-Git directories work.
+- Both Git and non-Git directories work.
   Paths are relative to the current working directory.
-  A Git worktree's ``.git`` file also identifies its root.
-* In a Git repository, rules are inherited from the nearest Git root down to
+  A Git worktree's `.git` file also identifies its root.
+- In a Git repository, rules are inherited from the nearest Git root down to
   the upload directory.
   Outside Git, start looking for rules in the upload directory.
-* Each traversed directory adds its own ``.gitignore`` rules.
+- Each traversed directory adds its own `.gitignore` rules.
   Later matching rules override earlier ones, and deeper files override
   ancestor rules.
   Interpret each pattern relative to the directory that defines it.
@@ -156,22 +151,22 @@ Directory selection
   Excluded directories are pruned, so a child cannot re-include itself unless
   its parent is re-included first.
   This also applies to ancestors of an explicitly selected nested upload root.
-* Ignore rules apply to tracked files too.
-  Global Git excludes and ``.git/info/exclude`` are not read.
-  Hidden files, including ``.gitignore``, are uploaded unless excluded.
-* ``.git`` files and directories are always excluded at every depth.
-  Repeatable ``--exclude PATTERN`` options form a final Gitignore rule layer,
+- Ignore rules apply to tracked files too.
+  Global Git excludes and `.git/info/exclude` are not read.
+  Hidden files, including `.gitignore`, are uploaded unless excluded.
+- `.git` files and directories are always excluded at every depth.
+  Repeatable `--exclude PATTERN` options form a final Gitignore rule layer,
   relative to the upload root.
-  This layer can exclude files re-included by ``.gitignore``.
+  This layer can exclude files re-included by `.gitignore`.
   Later negations in this layer take precedence over its earlier patterns.
-  It cannot re-include a file excluded by ``.gitignore`` or Git metadata.
-* ZIP files are included by default.
-  Use ``--exclude '*.zip'`` to omit them.
-  Add other exclusions explicitly, such as ``--exclude node_modules/``.
-* Selected symlinks (including directory, broken, and external links) and
+  It cannot re-include a file excluded by `.gitignore` or Git metadata.
+- ZIP files are included by default.
+  Use `--exclude '*.zip'` to omit them.
+  Add other exclusions explicitly, such as `--exclude node_modules/`.
+- Selected symlinks (including directory, broken, and external links) and
   symlinks in the source path are rejected rather than dereferenced.
   Ignored links are skipped.
-  Symlinked ``.gitignore`` files are rejected when their rules would be read.
+  Symlinked `.gitignore` files are rejected when their rules would be read.
   Special files are rejected.
   Empty selections fail.
   File bytes are copied to a temporary directory, and the SDK independently
@@ -179,29 +174,27 @@ Directory selection
   question uploads.
   Variant uploads send the staged files as UTF-8 JSON content instead.
 
-Development and distribution
-----------------------------
+## Development and distribution
 
 Development checks, release setup, and build instructions for Docker, Nix, and
-standalone binaries are in ``docs/source/development.rst``.
-The generated CLI reference is in ``docs/source/cli.rst``.
+standalone binaries are in `docs/source/development.rst`.
+The generated CLI reference is in `docs/source/cli.rst`.
 There are no prebuilt artifacts yet.
 
-See ``docs/source/migration.rst`` for migrating an existing shell uploader and
+See `docs/source/migration.rst` for migrating an existing shell uploader and
 keeping repository-specific snippet preparation outside this CLI.
 
-Creating pads
--------------
+## Creating pads
 
 Inspect an environment before creating a project pad:
 
-.. code-block:: console
-
-   coderpad languages get multifile_python
-   coderpad pads create --language multifile_python --dry-run
-   coderpad pads create --language multifile_python --directory ./starter
-   coderpad pads create --language python3 --file ./starter.py
-   coderpad pads create --question-id 123456
+```console
+coderpad languages get multifile_python
+coderpad pads create --language multifile_python --dry-run
+coderpad pads create --language multifile_python --directory ./starter
+coderpad pads create --language python3 --file ./starter.py
+coderpad pads create --question-id 123456
+```
 
 Directory uploads use the SDK's ZIP importer and the same Git ignore and
 exclusion handling as question uploads.
