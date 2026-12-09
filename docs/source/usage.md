@@ -25,8 +25,8 @@ It does not delete the parent question or retry automatically.
 
 Use `questions variants update QUESTION_ID VARIANT_ID` to change selected
 variant fields.
-Options include `--language`, `--solution-file`, `--file`,
-`--directory`, and `--file-contents-json`.
+Options include `--language`, `--solution-file`, `--file`, `--directory`, and
+`--file-contents-json`.
 Creation also accepts `--solution-file` and `--file-contents-json`.
 
 Omitted content stays omitted.
