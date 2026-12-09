@@ -20,6 +20,7 @@ The SDK baseline is the released ``coderpad-py==2026.11.11.1`` in ``uv.lock``.
    uv run prek run --all-files --stage pre-push
    uv run sphinx-build -W --keep-going -b html docs/source docs/build/html
    uv build
+   uvx twine@7.0.0 check --strict dist/*
    uv run check-wheel-contents dist/*.whl
 
 Tests use the real SDK with its public ``Transport`` and ``JSONTransport``
