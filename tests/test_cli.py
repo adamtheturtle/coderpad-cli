@@ -25,7 +25,7 @@ type Request = tuple[
 ]
 
 
-@dataclass
+@dataclass(frozen=True)
 class RecordingTransport(Transport):
     """Record SDK requests without connecting to CoderPad."""
 
