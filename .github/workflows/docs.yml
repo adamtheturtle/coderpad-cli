@@ -22,7 +22,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: 0.13.0
-          python-version: '3.12'
+          python-version: '3.13'
       - run: uv run --locked prek run --all-files --require-group lint-manual --require-group
           docs
       - run: uv run --locked towncrier build --draft --version unreleased

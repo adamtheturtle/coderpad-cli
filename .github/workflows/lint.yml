@@ -31,7 +31,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: 0.13.0
-          python-version: '3.12'
+          python-version: '3.13'
           enable-cache: true
       - run: uv run --locked prek run --all-files --no-fail-fast --group lint-pre-commit
       - run: uv run --locked prek run --all-files --no-fail-fast --group lint-pre-push

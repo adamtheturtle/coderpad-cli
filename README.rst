@@ -6,7 +6,7 @@ using ``coderpad-py``.
 This independent CLI preserves titles, descriptions, and other metadata by
 updating only the supplied starter-code field.
 
-Requires Python 3.12 or later.
+Requires Python 3.13 or later.
 Install with ``uv tool install coderpad-cli`` or ``pip install coderpad-cli``.
 
 To run a checkout:
