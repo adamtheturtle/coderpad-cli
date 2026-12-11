@@ -118,9 +118,9 @@ External setup
   configuration has been created.
   Do not advertise those installation paths until they exist.
 
-The default branch requires 16 Actions checks: tests on Python 3.12, 3.13, and
-3.14 across Linux, macOS, and Windows, lint on Linux and Windows,
-documentation, packaging, two Nix builds, and automatic fixes.
+The default branch requires tests on Python 3.13, 3.14, and 3.15 across Linux,
+macOS, and Windows, lint on Linux and Windows, documentation, packaging, two
+Nix builds, and automatic fixes.
 The public repository's tests and builds do not need a CoderPad key.
 
 Quality checks

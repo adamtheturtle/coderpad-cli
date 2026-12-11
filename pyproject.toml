@@ -10,13 +10,12 @@ readme.file = "README.rst"
 keywords = [ "cli", "coderpad", "starter-code" ]
 license = "MIT"
 authors = [ { name = "Adam Dangoor", email = "adamdangoor@gmail.com" } ]
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
@@ -232,7 +231,7 @@ files = [ "." ]
 exclude = [ "build", "src/coderpad_cli/_version.py" ]
 exclude_gitignore = true
 follow_untyped_imports = true
-python_version = "3.12"
+python_version = "3.13"
 strict = true
 plugins = [ "mypy_pytest_parametrize", "mypy_strict_kwargs" ]
 show_traceback = true
