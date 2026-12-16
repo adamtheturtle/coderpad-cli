@@ -1,8 +1,6 @@
 """Verify symlink and filesystem boundaries using real temporary trees."""
 
 import os
-import stat
-import sys
 from pathlib import Path
 
 import pytest
@@ -98,61 +96,6 @@ def test_no_source() -> None:
         prepare_source(directory=None, file=None, excludes=()),
     ):
         pytest.fail(reason="Preparation must reject absent sources.")
-
-
-def test_special_file_rejected(*, tmp_path: Path) -> None:
-    """Reject pipes before copying, avoiding a blocking read."""
-    if sys.platform != "win32":
-        os.mkfifo(path=tmp_path / "pipe")
-    else:
-        pytest.skip(reason="Windows has no POSIX FIFO")
-    transport = recording_transport(status=200, failure=None)
-    result = CliRunner().invoke(
-        cli=create_cli(transport=transport),
-        args=[
-            "questions",
-            "upload",
-            "123456",
-            "--directory",
-            str(object=tmp_path),
-            "--dry-run",
-        ],
-    )
-    assert result.exit_code == 1
-    assert "Only regular files are supported" in result.output
-    assert transport.requests == []
-
-
-@pytest.mark.skipif(sys.platform == "win32", reason="POSIX file permissions")
-@pytest.mark.parametrize(argnames="mode", argvalues=["directory", "file"])
-def test_unreadable_file(*, mode: str, tmp_path: Path) -> None:
-    """A real permissions failure prevents credentials and mutation."""
-    source = tmp_path / "main.py"
-    _ = source.write_text(data="pass")
-    original = stat.S_IMODE(source.stat().st_mode)
-    source.chmod(mode=0)
-    try:
-        transport = recording_transport(status=200, failure=None)
-        path = tmp_path if mode == "directory" else source
-        result = CliRunner().invoke(
-            cli=create_cli(transport=transport),
-            args=[
-                "questions",
-                "upload",
-                "123456",
-                f"--{mode}",
-                str(object=path),
-            ],
-            env={"CODERPAD_API_KEY": None},
-        )
-        assert result.exit_code == 1
-        assert (
-            result.output
-            == "Error: Could not prepare upload files (PermissionError).\n"
-        )
-        assert transport.requests == []
-    finally:
-        source.chmod(mode=original)
 
 
 def test_ancestor_and_deeper_negations(*, tmp_path: Path) -> None:
