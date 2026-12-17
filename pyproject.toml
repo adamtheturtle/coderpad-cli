@@ -23,7 +23,7 @@ classifiers = [
 dynamic = [ "version" ]
 dependencies = [
   "click>=8.3,<8.6",
-  "coderpad-py @ git+https://github.com/adamtheturtle/coderpad.git@fe9727d5a5d76511dbfbd6c06a4f3f08506e1dc7",
+  "coderpad-py>=2026.12.17",
   "httpx>=0.28",
   "pathspec>=1",
   "pydantic>=2.13.5",
