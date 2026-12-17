@@ -1,0 +1,14 @@
+Usage: coderpad pads add-question [OPTIONS] PAD_ID
+
+  Create and activate a new environment on PAD_ID.
+
+Options:
+  --question-id TEXT  [required]
+  --language TEXT     [required]
+  --directory PATH
+  --file PATH
+  --delete TEXT       Remove a template file by relative path.
+  --exclude TEXT
+  --dry-run
+  --yes               Confirm the environment switch.
+  --help              Show this message and exit.

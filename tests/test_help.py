@@ -29,6 +29,7 @@ def _argument_id(arguments: Sequence[str], /) -> str:
         ["languages", "get"],
         ["pads"],
         ["pads", "create"],
+        ["pads", "add-question"],
         ["user"],
         ["user", "get"],
         ["screen"],
