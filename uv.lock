@@ -464,7 +464,7 @@ format-dedent = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
-    { name = "coderpad-py", specifier = ">=2026.11.11.1" },
+    { name = "coderpad-py", git = "https://github.com/adamtheturtle/coderpad?rev=298be431215a329af3268d30e3b8bf3f32219f01" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "pathspec", specifier = ">=1" },
     { name = "pydantic", specifier = ">=2.13.5" },
@@ -531,18 +531,14 @@ format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturt
 
 [[package]]
 name = "coderpad-py"
-version = "2026.11.11.1"
-source = { registry = "https://pypi.org/simple" }
+version = "2026.12.8.post79+g298be4312"
+source = { git = "https://github.com/adamtheturtle/coderpad?rev=298be431215a329af3268d30e3b8bf3f32219f01#298be431215a329af3268d30e3b8bf3f32219f01" }
 dependencies = [
     { name = "beartype" },
     { name = "httpx" },
     { name = "httpx2" },
     { name = "pydantic" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2b/50/1a36cf1476e0f1a2dd11645c349b578982a2e20cb4f5c7c3ecc69e65ecae/coderpad_py-2026.11.11.1.tar.gz", hash = "sha256:cfce246289f2fa74a0a2dbdae3a98992b26af479a6c1e917e0649b85dd853319", size = 155179, upload-time = "2026-11-11T10:12:44.446Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/c9/4eecf85bb56690d9b1939c0b8d3919e152cc0f06f999caa100800f34e667/coderpad_py-2026.11.11.1-py3-none-any.whl", hash = "sha256:7efb7c986c32abc717729b46d9f8741449982fd4ede194b321c580c76721bbb7", size = 67126, upload-time = "2026-11-11T10:12:42.539Z" },
 ]
 
 [[package]]

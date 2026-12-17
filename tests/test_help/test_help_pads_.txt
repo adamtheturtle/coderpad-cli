@@ -6,4 +6,5 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  create  Create a pad and print its JSON response.
+  add-question  Create and activate a new environment on PAD_ID.
+  create        Create a pad and print its JSON response.

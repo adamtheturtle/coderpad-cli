@@ -208,3 +208,18 @@ exclusion handling as question uploads.
 Omit starter code to use the environment's default files.
 Real creation consumes your account's pad quota.
 Dry runs run offline without credentials.
+
+External questions
+------------------
+
+Use ``coderpad languages list`` to discover supported environments.
+Preview the file selection before changing an existing pad.
+
+.. code-block:: console
+
+   coderpad pads add-question demo --question-id example --language python --file main.py --dry-run
+
+Remove ``--dry-run`` to confirm the switch. Each submission activates a new
+environment. Check the pad before repeating a request after a timeout.
+Project templates accept ``--directory`` and repeatable ``--exclude`` options
+with up to 400 files and 4 MiB of UTF-8 text.
