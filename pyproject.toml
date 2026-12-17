@@ -104,12 +104,11 @@ version_scheme = "post-release"
 [tool.uv]
 # Dependabot currently ships uv 0.12.18; CI pins uv separately.
 required-version = ">=0.12.18"
+# Use the external question API pending the next coderpad-py release.
+sources.coderpad-py = { git = "https://github.com/adamtheturtle/coderpad", rev = "298be431215a329af3268d30e3b8bf3f32219f01" }
 # Remove this source override when the fix ships on PyPI.
 # https://github.com/15r10nk/format-dedent/issues/6
 sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
-
-# Use the external question API pending the next coderpad-py release.
-sources.coderpad-py = { git = "https://github.com/adamtheturtle/coderpad", rev = "298be431215a329af3268d30e3b8bf3f32219f01" }
 
 [tool.ruff]
 line-length = 79

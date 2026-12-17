@@ -219,7 +219,8 @@ Preview the file selection before changing an existing pad.
 
    coderpad pads add-question demo --question-id example --language python --file main.py --dry-run
 
-Remove ``--dry-run`` to confirm the switch. Each submission activates a new
-environment. Check the pad before repeating a request after a timeout.
+Remove ``--dry-run`` to confirm the switch.
+Each submission activates a new environment.
+Check the pad before repeating a request after a timeout.
 Project templates accept ``--directory`` and repeatable ``--exclude`` options
 with up to 400 files and 4 MiB of UTF-8 text.
