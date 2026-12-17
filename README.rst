@@ -223,4 +223,4 @@ Remove ``--dry-run`` to confirm the switch.
 Each submission activates a new environment.
 Check the pad before repeating a request after a timeout.
 Project templates accept ``--directory`` and repeatable ``--exclude`` options
-with up to 400 files and 4 MiB of UTF-8 text.
+with up to 400 files and 4 mebibytes of UTF-8 text.

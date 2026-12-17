@@ -54,6 +54,16 @@
 
       # Override coderpad-cli to set the version
       coderpadCliOverlay = final: prev: {
+        # The unreleased SDK is built from source until the next wheel.
+        coderpad-py = prev.coderpad-py.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem {
+            setuptools = [ ];
+            setuptools-scm = [ ];
+          };
+          env = (old.env or { }) // {
+            SETUPTOOLS_SCM_PRETEND_VERSION = old.version;
+          };
+        });
         coderpad-cli = prev.coderpad-cli.overrideAttrs (old: {
           env = (old.env or { }) // {
             SETUPTOOLS_SCM_PRETEND_VERSION = version;

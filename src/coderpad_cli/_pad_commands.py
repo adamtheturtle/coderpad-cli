@@ -144,7 +144,6 @@ def _register_external(
 ) -> None:
     """Attach external questions to the pad commands."""
 
-    @pads.command("add-question")
     @click.argument("pad_id")
     @click.option("--question-id", required=True)
     @click.option("--language", required=True)
@@ -211,6 +210,8 @@ def _register_external(
                 client.pads.add_external_question(
                     pad_id=pad_id, question=question
                 )
+
+    _ = pads.command(name="add-question")(add_question)
 
 
 _MAX_FILES = 400

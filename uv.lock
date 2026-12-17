@@ -464,7 +464,7 @@ format-dedent = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
-    { name = "coderpad-py", git = "https://github.com/adamtheturtle/coderpad?rev=298be431215a329af3268d30e3b8bf3f32219f01" },
+    { name = "coderpad-py", git = "https://github.com/adamtheturtle/coderpad.git?rev=99875a88867ebc50395bddbc83bd95b81a03ba56" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "pathspec", specifier = ">=1" },
     { name = "pydantic", specifier = ">=2.13.5" },
@@ -531,8 +531,8 @@ format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturt
 
 [[package]]
 name = "coderpad-py"
-version = "2026.12.8.post79+g298be4312"
-source = { git = "https://github.com/adamtheturtle/coderpad?rev=298be431215a329af3268d30e3b8bf3f32219f01#298be431215a329af3268d30e3b8bf3f32219f01" }
+version = "2026.12.8.post81+g99875a888"
+source = { git = "https://github.com/adamtheturtle/coderpad.git?rev=99875a88867ebc50395bddbc83bd95b81a03ba56#99875a88867ebc50395bddbc83bd95b81a03ba56" }
 dependencies = [
     { name = "beartype" },
     { name = "httpx" },
