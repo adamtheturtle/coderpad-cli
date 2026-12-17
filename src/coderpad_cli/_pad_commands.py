@@ -149,6 +149,12 @@ def _register_external(
     @click.option("--language", required=True)
     @click.option("--directory", type=click.Path(path_type=Path))
     @click.option("--file", "source_file", type=click.Path(path_type=Path))
+    @click.option(
+        "--delete",
+        "deletions",
+        multiple=True,
+        help="Remove a template file by relative path.",
+    )
     @click.option("--exclude", multiple=True)
     @click.option("--dry-run", is_flag=True)
     @click.option(
@@ -162,6 +168,7 @@ def _register_external(
         directory: Path | None,
         source_file: Path | None,
         exclude: tuple[str, ...],
+        deletions: tuple[str, ...],
         dry_run: bool,
         yes: bool,
     ) -> None:
@@ -183,7 +190,10 @@ def _register_external(
             ) as source,
         ):
             question = _external_question(
-                source=source, language=language, question_id=question_id
+                source=source,
+                language=language,
+                question_id=question_id,
+                deletions=deletions,
             )
             click.echo(
                 message=json.dumps(
@@ -192,6 +202,7 @@ def _register_external(
                         "question_id": question_id,
                         "language": language,
                         "files": list(source.files),
+                        "delete": deletions,
                         "dry_run": dry_run,
                         "action": "Create and switch to a new environment",
                     }
@@ -219,10 +230,28 @@ _MAX_BYTES = 4 * 1024 * 1024
 
 
 def _external_question(
-    *, source: PreparedSource, language: str, question_id: str
+    *,
+    source: PreparedSource,
+    language: str,
+    question_id: str,
+    deletions: tuple[str, ...],
 ) -> ExternalQuestion:
     """Build the inline overlay from the filtered staging directory."""
-    if len(source.files) > _MAX_FILES:
+    seen = set(source.files)
+    for deletion in deletions:
+        if (
+            source.directory is None
+            or deletion in seen
+            or any(
+                part in {"", ".", ".."} or "\\" in part
+                for part in deletion.split(sep="/")
+            )
+        ):
+            raise click.UsageError(
+                message="Use distinct --delete paths with --directory."
+            )
+        seen.add(deletion)
+    if len(seen) > _MAX_FILES:
         raise click.UsageError(
             message="A project can contain at most 400 files."
         )
@@ -233,7 +262,7 @@ def _external_question(
     )
     files: list[ExternalFile] | None = None
     if source.directory is not None:
-        files = []
+        files = [ExternalFile(path=name, delete=True) for name in deletions]
         for name in source.files:
             path = source.directory / name
             size += path.stat().st_size

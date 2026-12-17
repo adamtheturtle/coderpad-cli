@@ -7,6 +7,7 @@ Options:
   --language TEXT     [required]
   --directory PATH
   --file PATH
+  --delete TEXT       Remove a template file by relative path.
   --exclude TEXT
   --dry-run
   --yes               Confirm the environment switch.

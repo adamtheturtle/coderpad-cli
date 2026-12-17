@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import httpx
 import pytest
 import respx
 from click.testing import CliRunner
@@ -24,7 +25,15 @@ def test_add_question(*, tmp_path: Path, project: bool) -> None:
         "--language",
     ]
     if project:
-        args.extend(["multifile_python", "--directory", str(object=tmp_path)])
+        args.extend(
+            [
+                "multifile_python",
+                "--delete",
+                "obsolete.py",
+                "--directory",
+                str(object=tmp_path),
+            ]
+        )
     else:
         args.extend(["python", "--file", str(object=source)])
     runner = CliRunner()
@@ -43,7 +52,8 @@ def test_add_question(*, tmp_path: Path, project: bool) -> None:
         body = json_object(data=route.calls.last.request.content)
         if project:
             assert body["file_contents"] == [
-                {"path": "main.py", "contents": "pass\r\n"}
+                {"path": "obsolete.py", "delete": True},
+                {"path": "main.py", "contents": "pass\r\n"},
             ]
         else:
             assert body["contents"] == "pass\r\n"
@@ -68,6 +78,7 @@ def test_external_validation(*, tmp_path: Path) -> None:
         args,
         [*args, *file, "--exclude", "x"],
         [*args[:-1], " ", *file],
+        [*args, *file, "--delete", "demo.py"],
         [*args, *file],
     ]:
         result = runner.invoke(cli=main, args=options, input="n\n")
@@ -78,3 +89,37 @@ def test_external_validation(*, tmp_path: Path) -> None:
     for i in range(400):
         (tmp_path / str(object=i)).touch()
     assert "400 files" in runner.invoke(cli=main, args=args).output
+
+
+@pytest.mark.parametrize(argnames="timeout", argvalues=[True, False])
+def test_external_failure(*, tmp_path: Path, timeout: bool) -> None:
+    """Do not retry uncertain submissions or reveal private errors."""
+    source = tmp_path / "main.py"
+    _ = source.write_bytes(data=b"pass")
+    with respx.mock(assert_all_mocked=True) as router:
+        route = router.post(
+            url="https://app.coderpad.io/api/pads/demo/add_question"
+        )
+        if timeout:
+            _ = route.mock(side_effect=httpx.ReadTimeout(message="secret"))
+        else:
+            _ = route.respond(status_code=403, json={"message": "secret"})
+        result = CliRunner().invoke(
+            cli=main,
+            args=[
+                "pads",
+                "add-question",
+                "demo",
+                "--question-id",
+                "example",
+                "--language",
+                "python",
+                "--file",
+                str(object=source),
+                "--yes",
+            ],
+            env={"CODERPAD_API_KEY": "test"},
+        )
+        assert result.exit_code == 1
+        assert "secret" not in result.output
+        assert route.call_count == 1

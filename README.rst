@@ -224,3 +224,4 @@ Each submission activates a new environment.
 Check the pad before repeating a request after a timeout.
 Project templates accept ``--directory`` and repeatable ``--exclude`` options
 with up to 400 files and 4,194,304 bytes of UTF-8 text.
+Use repeated ``--delete PATH`` options with ``--directory`` to remove template files.
