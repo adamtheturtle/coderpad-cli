@@ -231,7 +231,7 @@ def _external_question(
             encoding="utf-8"
         )
     )
-    files = None
+    files: list[ExternalFile] | None = None
     if source.directory is not None:
         files = []
         for name in source.files:
