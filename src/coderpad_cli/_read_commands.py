@@ -9,6 +9,8 @@ import click
 from coderpad import SCREEN_EU_BASE_URL, SCREEN_US_BASE_URL, CoderPad
 from coderpad.transports import JSONTransport, Transport
 
+from coderpad_cli._screen_writes import register_screen_writes
+
 
 def register_read_commands(
     *,
@@ -57,11 +59,11 @@ def register_read_commands(
 
     @cli.group()
     def screen() -> None:
-        """Inspect Screen using CODERPAD_SCREEN_API_KEY."""
+        """Manage Screen using CODERPAD_SCREEN_API_KEY."""
 
     @screen.group()
     def campaigns() -> None:
-        """Inspect reusable assessment campaign definitions."""
+        """Manage reusable assessment campaign definitions."""
 
     @click.option(
         "--region",
@@ -108,6 +110,35 @@ def register_read_commands(
             result = client.screen.campaigns.get(campaign_id=campaign_id)
         click.echo(message=result.model_dump_json())
 
+    @cli.group()
+    def quota() -> None:
+        """Inspect Interview pad usage and limits."""
+
+    @quota.command(name="get")
+    def get_quota() -> None:
+        """Print the organization quota as JSON."""
+        with (
+            response_errors(
+                operation="quota retrieval", request_errors=request_errors
+            ),
+            CoderPad(
+                api_key=required_key(name="CODERPAD_API_KEY"),
+                transport=transport,
+            ) as client,
+        ):
+            result = client.organization.get_quota()
+        click.echo(message=result.model_dump_json())
+
+    register_screen_writes(
+        screen=screen,
+        campaigns=campaigns,
+        client_for_region=lambda region, /: _screen_client(
+            region=region, transport=screen_transport
+        ),
+        errors=lambda operation, /: response_errors(
+            operation=operation, request_errors=request_errors
+        ),
+    )
     _register_languages(
         cli=cli, transport=transport, request_errors=request_errors
     )

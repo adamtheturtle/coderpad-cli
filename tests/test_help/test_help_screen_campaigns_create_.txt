@@ -1,0 +1,8 @@
+Usage: coderpad screen campaigns create [OPTIONS] DEFINITION
+
+  Create a campaign from a JSON file and print the response.
+
+Options:
+  --region [us|eu]  Screen server region.  [default: us]
+  --dry-run         Validate and preview offline.
+  --help            Show this message and exit.

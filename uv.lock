@@ -464,7 +464,7 @@ format-dedent = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.3,<8.6" },
-    { name = "coderpad-py", specifier = ">=2026.12.17" },
+    { name = "coderpad-py", specifier = ">=2026.12.18" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "pathspec", specifier = ">=1" },
     { name = "pydantic", specifier = ">=2.13.5" },
@@ -531,7 +531,7 @@ format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturt
 
 [[package]]
 name = "coderpad-py"
-version = "2026.12.17"
+version = "2026.12.18"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
@@ -540,9 +540,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/25/47/4ef5976fb66c37a78935750ff1065cc31c9f111acbb765b163b4702e315e/coderpad_py-2026.12.17.tar.gz", hash = "sha256:3e418384a610882af52312995cea2225d5703120eb4ce65b6bafb82cdc090a00", size = 199908, upload-time = "2026-12-17T19:08:46.145Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/22/ed/2b3b758db0bd703558192fad48687b78ca51cb7361083fbff6653aca2314/coderpad_py-2026.12.18.tar.gz", hash = "sha256:b0962a03b3db1611bd6e31e1ede337f610906bc0dbf1f2629cab2ad67543d989", size = 202407, upload-time = "2026-12-18T19:57:31.541Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/f0/4e8a293ffe11e73575e483f9ba1642872f8495e581daa95f55ea21cd7101/coderpad_py-2026.12.17-py3-none-any.whl", hash = "sha256:3578867dba170dfbd2b74f7b7dcdd8c0a31642c93fc8b0dd9b123ccf9694362a", size = 72448, upload-time = "2026-12-17T19:08:44.823Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/b6/ecafae631837dcbc13bc6b34ef4f8098a920cd53358b0bbdcea704c4fe8c/coderpad_py-2026.12.18-py3-none-any.whl", hash = "sha256:a5c03d311be1fb89f699f5ec32f8e21954f31e063a8e4596328835daccc12d67", size = 73374, upload-time = "2026-12-18T19:57:29.776Z" },
 ]
 
 [[package]]

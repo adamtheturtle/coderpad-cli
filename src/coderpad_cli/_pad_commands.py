@@ -1,6 +1,7 @@
 """Create pads from a template, question, or staged starter code."""
 
 import json
+import re
 from collections.abc import Callable
 from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
@@ -24,7 +25,7 @@ def register_pad_commands(
 
     @cli.group()
     def pads() -> None:
-        """Create Interview pads."""
+        """Create and update Interview pads."""
 
     @pads.command()
     @click.option("--title", help="Optional pad title.")
@@ -131,9 +132,65 @@ def register_pad_commands(
                 )
             click.echo(message=result.model_dump_json())
 
+    _register_update(
+        pads=pads, transport=transport, request_errors=request_errors
+    )
     _register_external(
         pads=pads, transport=transport, request_errors=request_errors
     )
+
+
+def _register_update(
+    *,
+    pads: click.Group,
+    transport: Transport | None,
+    request_errors: Callable[[str], AbstractContextManager[None]],
+) -> None:
+    """Attach the bank question switch command."""
+
+    @pads.command()
+    @click.argument("pad_id")
+    @click.option("--question-id", type=click.IntRange(min=1), required=True)
+    @click.option(
+        "--dry-run", is_flag=True, help="Preview the switch offline."
+    )
+    @click.option(
+        "--yes",
+        is_flag=True,
+        help="Confirm the switch for everyone in the pad.",
+    )
+    def update(
+        *, pad_id: str, question_id: int, dry_run: bool, yes: bool
+    ) -> None:
+        """Switch an existing pad to a question from the bank."""
+        if re.fullmatch(pattern=r"[a-zA-Z0-9_-]+", string=pad_id) is None:
+            raise click.UsageError(message="Supply a valid pad ID.")
+        if dry_run:
+            click.echo(
+                message=json.dumps(
+                    obj={
+                        "dry_run": True,
+                        "method": "PUT",
+                        "path": f"/api/pads/{pad_id}",
+                        "question_id": question_id,
+                    }
+                )
+            )
+            return
+        if not yes:
+            raise click.UsageError(
+                message="Use --yes to switch questions for everyone."
+            )
+        with (
+            response_errors(
+                operation="pad update", request_errors=request_errors
+            ),
+            CoderPad(
+                api_key=required_key(name="CODERPAD_API_KEY"),
+                transport=transport,
+            ) as client,
+        ):
+            client.pads.update(pad_id=pad_id, question_id=question_id)
 
 
 def _register_external(

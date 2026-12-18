@@ -1,0 +1,6 @@
+Usage: coderpad quota get [OPTIONS]
+
+  Print the organization quota as JSON.
+
+Options:
+  --help  Show this message and exit.

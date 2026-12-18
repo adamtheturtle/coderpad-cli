@@ -44,7 +44,7 @@ def _question() -> dict[str, JsonValue]:
         "updated_at": "2026-10-29T10:00:00Z",
         "file_contents": [
             {"path": "src/main.py", "contents": "π = 3\r\n", "hidden": True},
-            {"path": "empty.py", "contents": ""},
+            {"path": "empty.py", "contents": "", "binary": False},
             {"path": "removed.py", "deleted": True},
         ],
         "question_variants": [
@@ -87,6 +87,7 @@ def test_question_read() -> None:
     assert first["hidden"] is True
     assert isinstance(empty, dict)
     assert empty["contents"] == ""
+    assert empty["binary"] is False
     assert isinstance(removed, dict)
     assert removed["deleted"] is True
     assert removed["contents"] is None

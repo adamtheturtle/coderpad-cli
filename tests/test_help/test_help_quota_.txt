@@ -1,0 +1,9 @@
+Usage: coderpad quota [OPTIONS] COMMAND [ARGS]...
+
+  Inspect Interview pad usage and limits.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  get  Print the organization quota as JSON.

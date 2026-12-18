@@ -1,9 +1,10 @@
 Usage: coderpad screen [OPTIONS] COMMAND [ARGS]...
 
-  Inspect Screen using CODERPAD_SCREEN_API_KEY.
+  Manage Screen using CODERPAD_SCREEN_API_KEY.
 
 Options:
   --help  Show this message and exit.
 
 Commands:
-  campaigns  Inspect reusable assessment campaign definitions.
+  campaigns    Manage reusable assessment campaign definitions.
+  upload-logo  Upload a temporary test logo and print its ID as JSON.

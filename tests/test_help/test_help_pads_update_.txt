@@ -1,0 +1,9 @@
+Usage: coderpad pads update [OPTIONS] PAD_ID
+
+  Switch an existing pad to a question from the bank.
+
+Options:
+  --question-id INTEGER RANGE  [x>=1; required]
+  --dry-run                    Preview the switch offline.
+  --yes                        Confirm the switch for everyone in the pad.
+  --help                       Show this message and exit.
