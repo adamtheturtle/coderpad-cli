@@ -167,7 +167,7 @@ def test_logo(*, tmp_path: Path, content: bytes, media_type: str) -> None:
 
 @pytest.mark.parametrize(argnames="size", argvalues=[0, 52_428_801])
 def test_bad_logo(*, tmp_path: Path, size: int) -> None:
-    """Reject oversized or unrecognized input before authentication."""
+    """Reject large files or unknown formats before authentication."""
     path = tmp_path / "logo.png"
     with path.open(mode="wb") as stream:
         _ = stream.truncate(size)
