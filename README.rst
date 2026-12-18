@@ -287,6 +287,6 @@ Remove ``--dry-run`` and set ``CODERPAD_SCREEN_API_KEY`` to create a campaign
 or upload a temporary logo.
 Both commands default to the US region and accept ``--region eu``.
 Use the same region for the upload and the campaign.
-The upload checks the PNG, JPEG or GIF signature and a size limit
-of 52,428,800 bytes.
+The upload checks the PNG, JPEG or GIF signature and a size limit of 52,428,800
+bytes.
 It returns a temporary file ID without changing a campaign.
