@@ -185,7 +185,7 @@ Development and distribution
 Development checks, release setup, and build instructions for Docker, Nix, and
 standalone binaries are in ``docs/source/development.rst``.
 The generated CLI reference is in ``docs/source/cli.rst``.
-There are no prebuilt artifacts yet.
+Prebuilt binaries are available from GitHub Releases.
 
 See ``docs/source/migration.rst`` for migrating an existing shell uploader and
 keeping repository-specific snippet preparation outside this CLI.
@@ -226,3 +226,66 @@ Project templates accept ``--directory`` and repeatable ``--exclude`` options
 with up to 400 files and 4,194,304 bytes of UTF-8 text.
 Use repeated ``--delete PATH`` options with ``--directory`` to remove template
 files.
+
+Quota and bank questions
+------------------------
+
+Use your Interview key to inspect pad usage, remaining pads and the billing
+cycle limit.
+A date or limit may be null.
+Zero remaining pads is distinct from a missing limit.
+Question and variant file responses also preserve the binary flag.
+
+.. code-block:: console
+
+   coderpad quota get
+   coderpad pads update demo --question-id 123456 --dry-run
+   coderpad pads update demo --question-id 123456 --yes
+
+The last command switches everyone in the pad to the selected bank question.
+It requires a pad with environments enabled.
+
+Creating Screen campaigns
+-------------------------
+
+Save a definition as ``campaign.json``.
+Replace the example question identifiers and domain ID with your own.
+The order of entries determines the question order.
+A question can have one follow-up in ``blocks``.
+For a random set, use either ``domain`` or ``domain_id``.
+
+.. code-block:: json
+
+   {
+     "name": "Engineering",
+     "questions": [
+       {
+         "type": "QUESTION",
+         "question_id": "first",
+         "blocks": [{"type": "QUESTION", "question_id": "second"}]
+       },
+       {
+         "type": "RANDOM_QUESTION_SET",
+         "configuration": {"domain_id": 42}
+       }
+     ],
+     "settings": {"copy_paste_blocked": false}
+   }
+
+Optional fields include ``team_id``, ``product``, ``communication`` and
+``automation``.
+Omitted settings inherit team defaults.
+
+.. code-block:: console
+
+   coderpad screen campaigns create campaign.json --dry-run
+   coderpad screen upload-logo logo.png --region eu --dry-run
+
+Both previews work offline.
+The campaign preview prints the request body, so keep its output private.
+Remove ``--dry-run`` and set ``CODERPAD_SCREEN_API_KEY`` to create a campaign
+or upload a temporary logo.
+Both commands default to the US region and accept ``--region eu``.
+Use the same region for the upload and the campaign.
+The upload checks the PNG, JPEG or GIF signature and a 50 MiB size limit.
+It returns a temporary file ID without changing a campaign.

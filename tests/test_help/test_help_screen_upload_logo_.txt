@@ -1,0 +1,8 @@
+Usage: coderpad screen upload-logo [OPTIONS] LOGO
+
+  Upload a temporary test logo and print its ID as JSON.
+
+Options:
+  --region [us|eu]  Screen server region.  [default: us]
+  --dry-run         Validate and preview offline.
+  --help            Show this message and exit.

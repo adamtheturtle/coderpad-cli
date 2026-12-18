@@ -8,7 +8,8 @@ Options:
 
 Commands:
   languages  Discover available environments and starter code.
-  pads       Create Interview pads.
+  pads       Create and update Interview pads.
   questions  Manage question starter code and variants.
-  screen     Inspect Screen using CODERPAD_SCREEN_API_KEY.
+  quota      Inspect Interview pad usage and limits.
+  screen     Manage Screen using CODERPAD_SCREEN_API_KEY.
   user       Inspect the Interview API key owner.
