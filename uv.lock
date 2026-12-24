@@ -531,7 +531,7 @@ format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturt
 
 [[package]]
 name = "coderpad-py"
-version = "2026.12.18"
+version = "2026.12.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
@@ -540,9 +540,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/ed/2b3b758db0bd703558192fad48687b78ca51cb7361083fbff6653aca2314/coderpad_py-2026.12.18.tar.gz", hash = "sha256:b0962a03b3db1611bd6e31e1ede337f610906bc0dbf1f2629cab2ad67543d989", size = 202407, upload-time = "2026-12-18T19:57:31.541Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/39/fc2d0d3ec41708e6b4b9baa794c9d0b00ca108d4f5edc02e8b5179bd5e7b/coderpad_py-2026.12.18.1.tar.gz", hash = "sha256:d6500a9c45942ed1db9749de9071e6f25196931adc25459c1caa0e2062dd378b", size = 202797, upload-time = "2026-12-18T21:31:51.305Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/b6/ecafae631837dcbc13bc6b34ef4f8098a920cd53358b0bbdcea704c4fe8c/coderpad_py-2026.12.18-py3-none-any.whl", hash = "sha256:a5c03d311be1fb89f699f5ec32f8e21954f31e063a8e4596328835daccc12d67", size = 73374, upload-time = "2026-12-18T19:57:29.776Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/16/72e782588eeb5ef8fa82ddf29f13aef0eab9e5a8851defaca26283c63aaf/coderpad_py-2026.12.18.1-py3-none-any.whl", hash = "sha256:2cee574a78f1e813f693f62a675d002a101911dc7c671ef793485b0c718ff36d", size = 73278, upload-time = "2026-12-18T21:31:49.881Z" },
 ]
 
 [[package]]
