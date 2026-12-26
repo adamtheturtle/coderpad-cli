@@ -230,7 +230,7 @@ max_supported_python = "3.15"
 
 [tool.mypy]
 files = [ "." ]
-exclude = [ "build", "src/coderpad_cli/_version.py" ]
+exclude = [ "^spec/", "build", "src/coderpad_cli/_version.py" ]
 exclude_gitignore = true
 follow_untyped_imports = true
 python_version = "3.13"
@@ -240,7 +240,7 @@ show_traceback = true
 num_workers = "auto"
 
 [tool.pyrefly]
-project-excludes = [ "src/coderpad_cli/_version.py" ]
+project-excludes = [ "spec/**", "src/coderpad_cli/_version.py" ]
 search-path = [ "." ]
 disable-project-excludes-heuristics = true
 enabled-ignores = [ "pyrefly" ]
@@ -248,7 +248,7 @@ preset = "all"
 
 [tool.pyright]
 typeCheckingMode = "strict"
-exclude = [ "src/coderpad_cli/_version.py" ]
+exclude = [ "spec", "src/coderpad_cli/_version.py" ]
 enableTypeIgnoreComments = false
 reportUnnecessaryTypeIgnoreComment = true
 
