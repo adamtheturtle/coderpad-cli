@@ -202,11 +202,12 @@ verbose = 2
 omit-covered-files = true
 
 [tool.check-manifest]
-# The spec's CI and prose lint configuration are not part of the CLI package.
+# Exclude the spec's CI, lint settings and validation scripts.
 ignore = [
   ".gitmodules",
   "spec/.github/**",
   "spec/.vale.ini",
+  "spec/scripts/**",
   "src/coderpad_cli/_version.py",
 ]
 
