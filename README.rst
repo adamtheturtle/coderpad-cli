@@ -41,7 +41,7 @@ Empty files are valid.
 Supply paths and IDs explicitly.
 Inputs are fully read or staged before a mutation is issued.
 Errors exit nonzero.
-API error response bodies and credentials are never printed.
+The CLI never prints credentials or the body of an API error response.
 Uploads retain the SDK's retry behavior.
 
 Inspecting resources
